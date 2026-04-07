@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Tiket Event</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f5f6f8;
+  padding: 15px;
+}
+
+/* CARD */
+.ticket-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* TITLE */
+.title {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* PRICE */
+.price {
+  margin-top: 5px;
+  font-size: 15px;
+  color: #333;
+}
+
+/* STATUS */
+.status {
+  float: right;
+  background: #e6f7ee;
+  color: #1aa36f;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+/* QTY BUTTON */
+.qty-box {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.qty-btn {
+  width: 35px;
+  height: 35px;
+  border: none;
+  background: #1a5bd7;
+  color: white;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.qty-number {
+  margin: 0 10px;
+  font-size: 16px;
+  min-width: 20px;
+  text-align: center;
+}
+
+</style>
+</head>
+<body>
+
+<!-- TIKET 1 -->
+<div class="ticket-card">
+  <div class="title">
+    CAT E, X, O, L (Standing)
+    <span class="status">Available</span>
+  </div>
+  <div class="price">Rp3.500.000</div>
+
+  <div class="qty-box">
+    <button class="qty-btn" onclick="minus('t1')">-</button>
+    <div class="qty-number" id="t1">0</div>
+    <button class="qty-btn" onclick="plus('t1')">+</button>
+  </div>
+</div>
+
+<!-- TIKET 2 -->
+<div class="ticket-card">
+  <div class="title">
+    CAT 1 Soundcheck
+    <span class="status">Available</span>
+  </div>
+  <div class="price">Rp3.550.000</div>
+
+  <div class="qty-box">
+    <button class="qty-btn" onclick="minus('t2')">-</button>
+    <div class="qty-number" id="t2">0</div>
+    <button class="qty-btn" onclick="plus('t2')">+</button>
+  </div>
+</div>
+
+<!-- TIKET 3 -->
+<div class="ticket-card">
+  <div class="title">
+    Horizon Box
+    <span class="status">Available</span>
+  </div>
+  <div class="price">Rp3.950.000</div>
+
+  <div class="qty-box">
+    <button class="qty-btn" onclick="minus('t3')">-</button>
+    <div class="qty-number" id="t3">0</div>
+    <button class="qty-btn" onclick="plus('t3')">+</button>
+  </div>
+</div>
+
+<!-- TIKET 4 -->
+<div class="ticket-card">
+  <div class="title">CAT 2</div>
+  <div class="price">Rp3.300.000</div>
+
+  <div class="qty-box">
+    <button class="qty-btn" onclick="minus('t4')">-</button>
+    <div class="qty-number" id="t4">0</div>
+    <button class="qty-btn" onclick="plus('t4')">+</button>
+  </div>
+</div>
+
+<!-- TIKET 5 -->
+<div class="ticket-card">
+  <div class="title">CAT 3</div>
+  <div class="price">Rp2.700.000</div>
+
+  <div class="qty-box">
+    <button class="qty-btn" onclick="minus('t5')">-</button>
+    <div class="qty-number" id="t5">0</div>
+    <button class="qty-btn" onclick="plus('t5')">+</button>
+  </div>
+</div>
+
+<script>
+function plus(id) {
+  let el = document.getElementById(id);
+  el.innerText = parseInt(el.innerText) + 1;
+}
+
+function minus(id) {
+  let el = document.getElementById(id);
+  if (parseInt(el.innerText) > 0) {
+    el.innerText = parseInt(el.innerText) - 1;
+  }
+}
+</script>
+
+</body>
+</html>
